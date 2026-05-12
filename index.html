@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KC Bishwash</title>
+  <meta name="description" content="KC Bishwash — Computer Science student, researcher, builder." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafaf8;
+      --surface: #f4f3ef;
+      --text: #1a1a18;
+      --muted: #6b6b67;
+      --faint: #c4c3be;
+      --accent: #2a2a27;
+      --link: #1a1a18;
+      --tag-bg: #efefeb;
+      --tag-text: #4a4a46;
+      --border: #e2e1dc;
+      --transition: 200ms ease;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131312;
+        --surface: #1d1d1b;
+        --text: #f0efe9;
+        --muted: #8a8a84;
+        --faint: #3a3a36;
+        --accent: #e8e7e0;
+        --link: #f0efe9;
+        --tag-bg: #252522;
+        --tag-text: #9a9a94;
+        --border: #2a2a27;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 300;
+    }
+
+    /* ── Layout ── */
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+
+    .nav-name {
+      font-family: 'Instrument Serif', serif;
+      font-size: 17px;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+
+    .hero h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(36px, 6vw, 52px);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .hero-bio {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .hero-bio a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--faint);
+      text-underline-offset: 3px;
+      transition: text-decoration-color var(--transition);
+    }
+    .hero-bio a:hover { text-decoration-color: var(--text); }
+
+    .hero-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-link {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 100px;
+      transition: all var(--transition);
+      font-weight: 400;
+    }
+
+    .hero-link:hover {
+      color: var(--text);
+      border-color: var(--faint);
+      background: var(--surface);
+    }
+
+    /* ── Sections ── */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      font-weight: 400;
+      margin-bottom: 32px;
+    }
+
+    /* ── About ── */
+    .about-text p {
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text strong { color: var(--text); font-weight: 400; }
+
+    /* ── Research ── */
+    .research-list { list-style: none; display: flex; flex-direction: column; gap: 28px; }
+
+    .research-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .research-title {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    .research-venue {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    .research-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-weight: 400;
+    }
+
+    .research-link {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 100px;
+      white-space: nowrap;
+      transition: all var(--transition);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .research-link:hover { color: var(--text); border-color: var(--faint); }
+
+    /* ── Projects ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) { .projects-grid { grid-template-columns: 1fr; } }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      text-decoration: none;
+      display: block;
+      transition: all var(--transition);
+      background: var(--bg);
+    }
+
+    .project-card:hover {
+      border-color: var(--faint);
+      background: var(--surface);
+    }
+
+    .project-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .project-icon {
+      font-size: 18px;
+    }
+
+    .project-arrow {
+      font-size: 14px;
+      color: var(--faint);
+    }
+
+    .project-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    /* ── Contact ── */
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-intro {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 440px;
+      line-height: 1.8;
+      margin-bottom: 8px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-label {
+      font-size: 12px;
+      color: var(--faint);
+      width: 72px;
+      flex-shrink: 0;
+    }
+
+    .contact-value {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .contact-value:hover { color: var(--text); }
+
+    /* ── Footer ── */
+    footer {
+      padding: 28px 0 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-copy {
+      font-size: 12.5px;
+      color: var(--faint);
+    }
+
+    .footer-built {
+      font-size: 12.5px;
+      color: var(--faint);
+    }
+
+    /* ── Fade-in animation ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero { animation: fadeUp 0.6s ease both; }
+    section { animation: fadeUp 0.6s ease both; animation-delay: 0.1s; }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="wrap nav-inner">
+      <a href="#" class="nav-name">KC Bishwash</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="wrap">
+    <div class="hero">
+      <p class="hero-eyebrow">Computer Science Student</p>
+      <h1>KC Bishwash —<br><em>builder, researcher,</em><br>curious mind.</h1>
+      <p class="hero-bio">
+        I study computer science and think about how software can be made smarter, faster, and more useful. Currently working on research in <a href="#research">machine learning</a> and building side projects that scratch my own itches.
+      </p>
+      <div class="hero-links">
+        <a class="hero-link" href="https://github.com/kcbishwash" target="_blank">↗ GitHub</a>
+        <a class="hero-link" href="https://linkedin.com/in/kcbishwash" target="_blank">↗ LinkedIn</a>
+        <a class="hero-link" href="mailto:yourmail@example.com">✉ Email</a>
+        <a class="hero-link" href="resume.pdf" target="_blank">↓ Résumé</a>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about">
+      <p class="section-label">About</p>
+      <div class="about-text">
+        <p>
+          I'm KC Bishwash, a computer science student with a focus on <strong>machine learning</strong>, <strong>systems programming</strong>, and building things from scratch. I enjoy working at the intersection of theory and practice — understanding why something works, then making it work well.
+        </p>
+        <p>
+          When I'm not coding or reading papers, I'm probably exploring a new trail, tinkering with side projects, or trying to explain a complex idea as simply as possible.
+        </p>
+        <p>
+          I'm open to research collaborations, internships, and interesting conversations.
+        </p>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section id="research">
+      <p class="section-label">Research</p>
+      <ul class="research-list">
+
+        <li class="research-item">
+          <div>
+            <p class="research-title">Efficient Attention Mechanisms for Long-Context Transformers</p>
+            <p class="research-venue">Undergraduate Research — In Progress, 2025</p>
+            <div class="research-tags">
+              <span class="tag">NLP</span>
+              <span class="tag">Transformers</span>
+              <span class="tag">Efficiency</span>
+            </div>
+          </div>
+          <a class="research-link" href="#">preprint ↗</a>
+        </li>
+
+        <li class="research-item">
+          <div>
+            <p class="research-title">Graph-Based Approaches to Dependency Resolution in Package Managers</p>
+            <p class="research-venue">Course Research Paper — Spring 2024</p>
+            <div class="research-tags">
+              <span class="tag">Graph Theory</span>
+              <span class="tag">Systems</span>
+            </div>
+          </div>
+          <a class="research-link" href="#">PDF ↗</a>
+        </li>
+
+        <li class="research-item">
+          <div>
+            <p class="research-title">Benchmarking Compression Algorithms on Structured Genomic Data</p>
+            <p class="research-venue">Bioinformatics Lab Collaboration — Fall 2023</p>
+            <div class="research-tags">
+              <span class="tag">Bioinformatics</span>
+              <span class="tag">Algorithms</span>
+            </div>
+          </div>
+          <a class="research-link" href="#">slides ↗</a>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <p class="section-label">Projects</p>
+      <div class="projects-grid">
+
+        <a class="project-card" href="#" target="_blank">
+          <div class="project-card-header">
+            <span class="project-icon">🧠</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-name">MiniGPT</p>
+          <p class="project-desc">A from-scratch transformer language model trained on Shakespeare. Built to understand the internals of GPT.</p>
+          <div class="research-tags">
+            <span class="tag">Python</span>
+            <span class="tag">PyTorch</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="#" target="_blank">
+          <div class="project-card-header">
+            <span class="project-icon">🗂</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-name">Shelf</p>
+          <p class="project-desc">A CLI tool to manage and search your local research paper library with tagging and BibTeX export.</p>
+          <div class="research-tags">
+            <span class="tag">Rust</span>
+            <span class="tag">CLI</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="#" target="_blank">
+          <div class="project-card-header">
+            <span class="project-icon">📊</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-name">Grade Lens</p>
+          <p class="project-desc">Dashboard for visualizing course grade distributions at my university, scraped from public data.</p>
+          <div class="research-tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">D3</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="#" target="_blank">
+          <div class="project-card-header">
+            <span class="project-icon">🔐</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-name">TinyAuth</p>
+          <p class="project-desc">A minimal JWT-based auth library in Go with zero external dependencies, built to learn the protocol deeply.</p>
+          <div class="research-tags">
+            <span class="tag">Go</span>
+            <span class="tag">Security</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <p class="section-label">Contact</p>
+      <div class="contact-block">
+        <p class="contact-intro">I'm always happy to chat about research ideas, collaborations, internships, or just interesting problems. Reach out — I try to reply to everyone.</p>
+        <div class="contact-row">
+          <span class="contact-label">Email</span>
+          <a class="contact-value" href="mailto:yourmail@example.com">yourmail@example.com</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">GitHub</span>
+          <a class="contact-value" href="https://github.com/kcbishwash" target="_blank">github.com/kcbishwash</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">LinkedIn</span>
+          <a class="contact-value" href="https://linkedin.com/in/kcbishwash" target="_blank">linkedin.com/in/kcbishwash</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Twitter/X</span>
+          <a class="contact-value" href="https://x.com/kcbishwash" target="_blank">@kcbishwash</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <span class="footer-copy">© 2025 KC Bishwash</span>
+        <span class="footer-built">Built with HTML · Hosted on GitHub Pages</span>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
