@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bishwash KC</title>
-  <meta name="description" content="KC Bishwash — CS grad student at Oregon State. ML researcher, test automation engineer, builder." />
+  <meta name="description" content="KC Bishwash — CS grad student at Oregon State. ML researcher, software engineer, builder. Seeking full-time roles in AI/ML and software engineering." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -98,6 +98,21 @@
     }
     .hero-link:hover { color: var(--text); border-color: var(--faint); background: var(--surface); }
     [data-theme="machine"] .hero-link { border-radius: 0; }
+
+    .availability {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; color: var(--muted); margin-bottom: 22px;
+      border: 1px solid var(--border); padding: 6px 13px; border-radius: 100px;
+      background: var(--surface);
+    }
+    [data-theme="machine"] .availability { border-radius: 0; }
+    .availability-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #2ecc71; flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(46,204,113,0.18);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    [data-theme="machine"] .availability-dot { background: var(--text); box-shadow: 0 0 0 3px rgba(0,255,65,0.2); border-radius: 0; }
 
     section { padding: 52px 0; border-bottom: 1px solid var(--border); animation: fadeUp 0.55s ease both 0.08s; }
     section:last-of-type { border-bottom: none; }
@@ -209,6 +224,7 @@
 
     @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 3px rgba(46,204,113,0.18); } 50% { box-shadow: 0 0 0 5px rgba(46,204,113,0.06); } }
 
     @media (max-width: 560px) { .nav-links { display: none; } }
   </style>
@@ -239,8 +255,12 @@
       <p class="hero-eyebrow">MS Computer Science · Oregon State University · GPA 3.85</p>
       <h1>KC Bishwash —<br><em>researcher, engineer,</em><br>builder.</h1>
       <p class="hero-bio">
-        Graduate researcher at OSU studying <a href="#research">Graph Neural Networks</a> and representation learning, advised by Prof. Arash Termehchy. Former automation test engineer who cut manual QA effort by 60% at the Tertiary Education Commission. I care about systems that are correct, reliable, and well-understood.
+        Graduate researcher at OSU studying <a href="#research">Graph Neural Networks</a> and representation learning, advised by Prof. Arash Termehchy. Incoming Software Engineer Intern at <strong>Cambium Assessment</strong> on the AI Applications team, working on LLMs and AI evaluation. Former automation test engineer who cut manual QA effort by 60% at the Tertiary Education Commission. I care about systems that are correct, reliable, and well-understood.
       </p>
+      <div class="availability">
+        <span class="availability-dot"></span>
+        Seeking full-time software engineering &amp; AI/ML roles (2026)
+      </div>
       <div class="hero-meta">
         <span class="hero-meta-item">📍 Corvallis, OR</span>
         <span class="hero-meta-item">📄 Published · VLDB Workshop 2025</span>
@@ -258,7 +278,7 @@
       <p class="section-label">About</p>
       <div class="about-text">
         <p>I'm Bishwash KC, a Master's student in Computer Science at Oregon State University advised by <strong>Prof. Arash Termehchy</strong>. My current research investigates <strong>representation invariance in Graph Neural Networks</strong> — asking when and how GNNs generalize beyond simple graph isomorphism testing.</p>
-        <p>Before grad school I spent two years as an <strong>Automation Test Engineer</strong> at the Tertiary Education Commission (NZ), building CI/CD-integrated test frameworks with TestCafe, Cucumber, and Postman. I also hold an ISTQB certification in test automation and ITIL 4 in IT service management.</p>
+        <p>In summer 2026 I'm joining <strong>Cambium Assessment</strong> as a Software Engineer Intern on the AI Applications team, building AI-powered educational products with LLMs, agent workflows, and rigorous evaluation. Before grad school I spent two years as an <strong>Automation Test Engineer</strong> at the Tertiary Education Commission (NZ), building CI/CD-integrated test frameworks with TestCafe, Cucumber, and Postman. I also hold an ISTQB certification in test automation and ITIL 4 in IT service management.</p>
         <p>Outside research: I play football (soccer) — won the OSU intramural championship in 2024 — and spent years supporting Nepalese youth settlement in New Zealand as an executive member of the Nepal New Zealand Friendship Society.</p>
       </div>
       <div class="skills-grid">
@@ -275,9 +295,15 @@
           </div>
         </div>
         <div class="skill-group">
+          <p class="skill-group-title">Generative AI</p>
+          <div class="skill-tags">
+            <span class="tag">LLM APIs</span><span class="tag">Prompt Engineering</span><span class="tag">AI Agents</span><span class="tag">Claude</span><span class="tag">Cursor</span>
+          </div>
+        </div>
+        <div class="skill-group">
           <p class="skill-group-title">Testing & Automation</p>
           <div class="skill-tags">
-            <span class="tag">TestCafe</span><span class="tag">Cucumber</span><span class="tag">Postman</span><span class="tag">Selenium</span><span class="tag">tSQLt</span><span class="tag">Mocha</span>
+            <span class="tag">TestCafe</span><span class="tag">Cucumber</span><span class="tag">Postman</span><span class="tag">Selenium</span><span class="tag">tSQLt</span>
           </div>
         </div>
         <div class="skill-group">
@@ -340,13 +366,26 @@
 
         <li class="timeline-item">
           <div class="timeline-header">
+            <span class="timeline-role">Software Engineer Intern · AI Applications</span>
+            <span class="timeline-date">Jun 2026 – Present</span>
+          </div>
+          <p class="timeline-org">Cambium Assessment · Remote</p>
+          <ul class="timeline-bullets">
+            <li>Contributing to AI-powered educational assessment products built on Large Language Models (LLMs), serving millions of students.</li>
+            <li>Supporting AI agent workflows — prompt design, tool integration, and orchestration logic — and the evaluation and testing of AI systems for quality, safety, and performance.</li>
+            <li>Collaborating with engineers, product managers, and researchers on real-world learning use cases.</li>
+          </ul>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-header">
             <span class="timeline-role">Graduate Teaching Assistant</span>
-            <span class="timeline-date">Mar 2025 – Present</span>
+            <span class="timeline-date">Mar 2025 – Jun 2026</span>
           </div>
           <p class="timeline-org">Oregon State University · Corvallis, OR</p>
           <ul class="timeline-bullets">
-            <li>Supporting CS462 (Capstone), CS573 (Digital Forensics), CS370 (Security), and CS321 (Theory of Computation) — 100+ students across four courses.</li>
-            <li>Running 1:1 and group sessions to simplify complex technical concepts; collaborating with faculty to refine rubrics.</li>
+            <li>Supported CS462 (Capstone), CS573 (Digital Forensics), CS370 (Security), and CS321 (Theory of Computation) — 100+ students across four courses.</li>
+            <li>Ran 1:1 and group sessions to simplify complex technical concepts; collaborated with faculty to refine rubrics.</li>
           </ul>
         </li>
 
@@ -457,7 +496,7 @@
 
     <section id="contact">
       <p class="section-label">Contact</p>
-      <p class="contact-intro">I'm open to research collaborations, internship opportunities, and interesting conversations. Feel free to reach out — I try to reply to everyone.</p>
+      <p class="contact-intro">I'm seeking full-time software engineering and AI/ML opportunities, and I'm always open to research collaborations and interesting conversations. Feel free to reach out — I try to reply to everyone.</p>
       <div class="contact-grid">
         <a class="contact-card" href="mailto:kcb@oregonstate.edu">
           <div class="contact-icon">✉</div>
@@ -480,7 +519,7 @@
 
     <footer>
       <div class="footer-inner">
-        <span class="footer-copy">© 2025 KC Bishwash · Corvallis, OR</span>
+        <span class="footer-copy">© 2026 KC Bishwash · Corvallis, OR</span>
         <span class="footer-copy">Built with HTML · GitHub Pages</span>
       </div>
     </footer>
